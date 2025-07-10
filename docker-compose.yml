@@ -1,0 +1,13 @@
+services:
+  cups:
+    build: .
+    # image: ydkn/cups
+    container_name: cups
+    network_mode: host
+    #privileged: true
+    restart: unless-stopped
+    devices:
+      - /dev/bus:/dev/bus
+    volumes:
+      - ./plugin:/plugin
+      - ./cups:/etc/cups

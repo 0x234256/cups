@@ -1,0 +1,2 @@
+SUBSYSTEM=="usb", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="042a", MODE="0666", SYMLINK+="usb/hp_printer"
+ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="042a", RUN+="/usr/bin/docker restart cups"
