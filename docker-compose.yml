@@ -2,12 +2,16 @@ services:
   cups:
     build: .
     # image: ydkn/cups
+    deploy:
+      resources:
+        limits:
+          memory: 252M
     container_name: cups
     network_mode: host
-    #privileged: true
+    privileged: true
     restart: unless-stopped
     devices:
       - /dev/bus:/dev/bus
     volumes:
-      - ./plugin:/plugin
-      - ./cups:/etc/cups
+      #- ./plugin:/plugin
+      - ./cups-hp:/etc/cups
