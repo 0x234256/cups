@@ -1,15 +1,20 @@
 # Define ARG after FROM to make it available in the build stage
 FROM anujdatar/cups:latest
-ARG HP_VERSION=3.22.10
 
 # Metadata
 LABEL maintainer="docker"
 
-# Copy the plugin file to the image
-COPY plugin/hplip-${HP_VERSION}-plugin.run /plugin/hplip-${HP_VERSION}-plugin.run
+# Set noninteractive to avoid prompts during package installation
+ENV DEBIAN_FRONTEND=noninteractive
 
-# Run the plugin installer
-RUN yes | /plugin/hplip-${HP_VERSION}-plugin.run -- -i
+RUN apt-get purge -y hplip && \
+    apt-get autoremove -y
+
+RUN apt-get update && \
+    apt-get install -y \
+        printer-driver-foo2zjs-common && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
 # Optional: Uncomment if you need a custom entrypoint
 # ENTRYPOINT ["docker-entrypoint.sh"]
